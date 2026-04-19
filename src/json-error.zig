@@ -1,8 +1,10 @@
 const std = @import("std");
+const Io = std.Io;
+const File = Io.File;
 
-pub fn reportJsonError(reader: std.json.Reader, err: anyerror) void {
+pub fn reportJsonError(io: Io, reader: std.json.Reader, err: anyerror) void {
     var buffer: [1024]u8 = undefined;
-    var stdoutWriter = std.fs.File.stdout().writer(&buffer);
+    var stdoutWriter = File.stdout().writer(io, &buffer);
     const stdout = &stdoutWriter.interface;
     defer stdout.flush() catch |err_| std.log.err("Could not flush: {}", .{err_});
 
